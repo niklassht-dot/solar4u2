@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar 4U-Group — Industrie-Photovoltaik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: #fff;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  --green: #2D6A4F;
+  --green-light: #40916C;
+  --border: #E5E5E5;
+  --muted: #6B6B6B;
+  --bg-soft: #F7F7F5;
+}
+
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  height: 60px;
+  display: flex; align-items: center;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.nav-logo { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+.nav-logo span { color: var(--green); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { font-size: 0.85rem; color: var(--muted); transition: color 0.15s; }
+.nav-links a:hover { color: #111; }
+.nav-btn {
+  font-size: 0.85rem; font-weight: 600;
+  padding: 9px 20px; border: 1.5px solid #111;
+  transition: all 0.15s;
+}
+.nav-btn:hover { background: #111; color: #fff; }
+
+/* HERO */
+.hero {
+  padding: 100px 0 80px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--green);
+  margin-bottom: 28px; display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 24px; height: 2px; background: var(--green);
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+  font-weight: 700; line-height: 1.12;
+  letter-spacing: -0.03em; margin-bottom: 24px;
+}
+.hero-sub {
+  font-size: 1.05rem; color: var(--muted); line-height: 1.7;
+  max-width: 440px; margin-bottom: 40px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--green); color: #fff;
+  font-size: 0.9rem; font-weight: 600;
+  padding: 14px 28px; transition: background 0.15s;
+}
+.hero-cta:hover { background: var(--green-light); }
+.hero-img {
+  width: 100%; aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/* STATS */
+.stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid var(--border);
+}
+.stat {
+  padding: 36px 0;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+.stat-n {
+  font-size: 2.4rem; font-weight: 700; letter-spacing: -0.04em;
+  color: #111; display: block; line-height: 1;
+}
+.stat-l {
+  font-size: 0.78rem; color: var(--muted); margin-top: 6px; display: block;
+}
+
+/* SECTIONS */
+section { padding: 100px 0; border-bottom: 1px solid var(--border); }
+.sec-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 20px;
+}
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.15;
+}
+
+/* LEISTUNGEN */
+.leistungen-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  margin-top: 56px; border: 1px solid var(--border);
+}
+.leistung {
+  padding: 40px 36px; border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.leistung:nth-child(2n) { border-right: none; }
+.leistung:nth-child(3), .leistung:nth-child(4) { border-bottom: none; }
+.leistung:hover { background: var(--bg-soft); }
+.leistung-num {
+  font-size: 0.72rem; font-weight: 600; color: var(--green);
+  letter-spacing: 0.06em; margin-bottom: 16px; display: block;
+}
+.leistung h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+.leistung p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+.leistung-tag {
+  display: inline-block; margin-top: 16px;
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--green); letter-spacing: 0.06em;
+}
+
+/* FAQ */
+.faq { margin-top: 56px; }
+.faq-item { border-top: 1px solid var(--border); }
+.faq-item:last-child { border-bottom: 1px solid var(--border); }
+details summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0;
+  font-size: 1rem; font-weight: 500;
+}
+details summary::-webkit-details-marker { display: none; }
+.faq-icon {
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 50%;
+  font-size: 1rem; color: var(--green); transition: all 0.2s;
+}
+details[open] .faq-icon { background: var(--green); color: #fff; border-color: var(--green); }
+.faq-body {
+  padding-bottom: 24px; padding-right: 56px;
+  font-size: 0.92rem; color: var(--muted); line-height: 1.75;
+}
+
+/* TEAM */
+.team-wrap {
+  display: grid; grid-template-columns: 340px 1fr;
+  gap: 64px; align-items: center; margin-top: 56px;
+}
+.team-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; }
+.team-name {
+  font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.team-title { font-size: 0.85rem; color: var(--green); font-weight: 600; margin-bottom: 24px; }
+.team-quote {
+  font-size: 1.1rem; font-style: italic; line-height: 1.55;
+  color: #111; border-left: 2px solid var(--green); padding-left: 20px;
+  margin-bottom: 24px;
+}
+.team-bio { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 28px; }
+.team-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.team-tag {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 5px 12px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+
+/* CONTACT */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; margin-top: 56px;
+}
+.contact-left h3 {
+  font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.contact-left p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+.contact-checklist { display: flex; flex-direction: column; gap: 12px; }
+.check {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 0.88rem; color: var(--muted); line-height: 1.5;
+}
+.check::before {
+  content: '✓'; color: var(--green); font-weight: 700;
+  flex-shrink: 0; margin-top: 1px;
+}
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 7px;
+}
+.form-field {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid var(--border); background: #fff;
+  font-family: inherit; font-size: 0.9rem; color: #111;
+  outline: none; transition: border-color 0.15s;
+}
+.form-field:focus { border-color: var(--green); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-submit {
+  width: 100%; padding: 14px;
+  background: var(--green); color: #fff; border: none;
+  font-family: inherit; font-size: 0.9rem; font-weight: 700;
+  cursor: pointer; transition: background 0.15s; margin-top: 4px;
+}
+.form-submit:hover { background: var(--green-light); }
+.form-note { font-size: 0.72rem; color: #bbb; margin-top: 10px; }
+
+/* FOOTER */
+footer {
+  padding: 56px 0 40px;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;
+}
+.footer-brand { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+.footer-brand span { color: var(--green); }
+.footer-tagline { font-size: 0.8rem; color: var(--muted); }
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col-head { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #111; margin-bottom: 4px; }
+.footer-col a { font-size: 0.82rem; color: var(--muted); transition: color 0.15s; }
+.footer-col a:hover { color: #111; }
+.footer-bottom {
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; color: #bbb;
+}
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">Solar <span>4U</span>-Group</div>
+    <div class="nav-links">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#faq">FAQ</a>
+      <a href="#team">Team</a>
+      <a href="#kontakt" class="nav-btn">Beratung anfragen</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:0; border-bottom:none;">
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow">Industrie-Photovoltaik · NRW</div>
+        <h1>Solarstrom,<br>der sich rechnet.</h1>
+        <p class="hero-sub">
+          Planung, Montage und laufender Betrieb aus einer Hand — inklusive KI-Energiemanagement und steueroptimierter IAB-Finanzierung.
+        </p>
+        <a href="#kontakt" class="hero-cta">Kostenlosen Check starten →</a>
+      </div>
+      <img
+        src="https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=1400&auto=format&fit=crop"
+        alt="Industrie-Photovoltaikanlage"
+        class="hero-img"
+      >
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-n">25 J.</span><span class="stat-l">Komponentengarantie</span></div>
+      <div class="stat"><span class="stat-n">50%</span><span class="stat-l">Förderung via IAB möglich</span></div>
+      <div class="stat"><span class="stat-n">35+</span><span class="stat-l">Jahre Erfahrung</span></div>
+      <div class="stat"><span class="stat-n">−30%</span><span class="stat-l">Netzbezug durch KI-Steuerung</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="reveal">
+  <div class="container">
+    <div class="sec-label">Was wir installieren</div>
+    <h2>Alle Leistungen aus<br>einer Hand.</h2>
+    <div class="leistungen-grid">
+      <div class="leistung">
+        <span class="leistung-num">01 — Photovoltaik</span>
+        <h3>Industriedach-Anlage</h3>
+        <p>Schlüsselfertige PV-Anlage für Gewerbe- und Industriegebäude. Von der Dachvermessung bis zur Netzanmeldung übernehmen wir alles.</p>
+        <span class="leistung-tag">25 Jahre Garantie →</span>
+      </div>
+      <div class="leistung">
+        <span class="leistung-num">02 — SmartGrid</span>
+        <h3>conga-connect KI-System</h3>
+        <p>KI-gestütztes Energiemanagement mit Echtzeit-Monitoring und 24h-Lastprognosen. TÜV-Süd zertifiziert, BAFA-gelistet.</p>
+        <span class="leistung-tag">Bis −30% Netzbezug →</span>
+      </div>
+      <div class="leistung">
+        <span class="leistung-num">03 — Solar-Carports</span>
+        <h3>Überdachung &amp; Stromerzeugung</h3>
+        <p>Kombinierter Fahrzeugschutz und Eigenstromerzeugung. Integrierbar in bestehende E-Ladeinfrastruktur.</p>
+        <span class="leistung-tag">E-Mobility Ready →</span>
+      </div>
+      <div class="leistung">
+        <span class="leistung-num">04 — Speicher</span>
+        <h3>Industrie-Batteriespeicher</h3>
+        <p>Großbatteriesysteme für maximale Autarkie. Nahtlos integriert in das conga-connect KI-System.</p>
+        <span class="leistung-tag">Maximale Autarkie →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: var(--bg-soft);" class="reveal">
+  <div class="container">
+    <div class="sec-label">Häufige Fragen</div>
+    <h2>Was Sie wissen möchten.</h2>
+    <div class="faq" style="max-width:760px; margin-top:56px;">
+      <div class="faq-item">
+        <details>
+          <summary>Wie viel Förderung bekomme ich?<div class="faq-icon">+</div></summary>
+          <div class="faq-body">BAFA: bis zu 150 €/kWp Direktzuschuss. KfW: günstige Darlehen mit Tilgungszuschuss. IAB § 7g EStG: bis zu 50% der Anschaffungskosten im Vorjahr steuerlich absetzbar. Für einen Betrieb mit 42% Steuerlast bedeutet das bei einer 200.000-€-Anlage eine Sofortersparnis von bis zu 42.000 € — bevor ein einziges Modul montiert wird.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Was macht das conga-connect System?<div class="faq-icon">+</div></summary>
+          <div class="faq-body">conga-connect ist unser KI-gestütztes Energiemanagementsystem. Es optimiert Eigenverbrauch, Einspeisung und Speicherladung in Echtzeit anhand Ihres Lastprofils und Wetterdaten. Ergebnis: bis zu 30% weniger Netzbezugskosten. TÜV-Süd zertifiziert, BAFA-gelistet — die Software selbst ist förderungsfähig.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Wie lange dauert die Installation?<div class="faq-icon">+</div></summary>
+          <div class="faq-body">Von der ersten Beratung bis zur Inbetriebnahme planen wir 6–10 Wochen. Die eigentliche Montage dauert je nach Anlagengröße 2–5 Tage. Wir übernehmen die komplette Abwicklung: Genehmigung, Netzanmeldung, Abnahme — ohne Aufwand für Sie.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Steigert eine PV-Anlage den Immobilienwert?<div class="faq-icon">+</div></summary>
+          <div class="faq-body">Ja — gut konzipierte Photovoltaik-Systeme steigern den Verkehrswert von Industrieimmobilien um 10 bis 20%. Dauerhaft niedrige Betriebskosten werden von Käufern direkt als Renditekomponente bewertet, besonders bei institutionellen Investoren.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="reveal">
+  <div class="container">
+    <div class="sec-label">Geschäftsführung</div>
+    <h2>Ihr Ansprechpartner.</h2>
+    <div class="team-wrap">
+      <img src="https://i.postimg.cc/5t6GxyBw/image.png" alt="Axel Haas" class="team-img">
+      <div>
+        <div class="team-name">Axel Haas</div>
+        <div class="team-title">Gründer &amp; Geschäftsführer · Dipl.-Betriebswirt</div>
+        <blockquote class="team-quote">
+          „Die Energiefrage ist die Existenzfrage des Mittelstands — wer jetzt nicht handelt, verliert täglich Geld."
+        </blockquote>
+        <p class="team-bio">
+          Axel Haas führt die Solar 4U-Group mit über 35 Jahren Erfahrung in der Industrie-Digitalisierung. Jede Anlage wird auf maximale Rendite, steuerliche Effizienz und langfristige Betriebskostensenkung optimiert. Sein Grundsatz: Handelnd statt wartend.
+        </p>
+        <div class="team-tags">
+          <span class="team-tag">35+ Jahre Erfahrung</span>
+          <span class="team-tag">Dipl.-Betriebswirt</span>
+          <span class="team-tag">IAB-Spezialist</span>
+          <span class="team-tag">KI &amp; SmartGrid</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" style="background: var(--bg-soft);" class="reveal">
+  <div class="container">
+    <div class="sec-label">Kostenfrei für Gewerbebetriebe</div>
+    <h2>Beratung anfragen.</h2>
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <h3>Wir kommen zu Ihnen.</h3>
+        <p>
+          Unser Geldverlust-Check beginnt mit einer kostenlosen Vor-Ort-Begehung. Wir vermessen Ihr Dach, analysieren Ihren Verbrauch und legen Ihnen ein konkretes Festpreisangebot vor — ohne Verpflichtung.
+        </p>
+        <div class="contact-checklist">
+          <div class="check">Kostenlose Vor-Ort-Begehung &amp; Dachvermessung</div>
+          <div class="check">Festpreisangebot mit vollständiger Fördermitteloptimierung</div>
+          <div class="check">Persönliche Antwort innerhalb von 48 Stunden</div>
+          <div class="check">Schlüsselfertige Montage mit 25 Jahren Garantie</div>
+        </div>
+      </div>
+      <div>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Unternehmen</label>
+              <input type="text" class="form-field" placeholder="Mustermann GmbH" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ansprechpartner</label>
+              <input type="text" class="form-field" placeholder="Max Mustermann" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">E-Mail</label>
+              <input type="email" class="form-field" placeholder="info@firma.de" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefon</label>
+              <input type="tel" class="form-field" placeholder="+49 …">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dachfläche &amp; Jahresverbrauch</label>
+            <textarea class="form-field" style="height:100px;resize:vertical;" placeholder="z.B. 2.500 m² Flachdach, ca. 400.000 kWh/Jahr, Standort NRW …"></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">
+            <span id="btnText">Jetzt kostenlos anfragen</span>
+          </button>
+          <div class="form-note">Unverbindlich · Für alle Gewerbebetriebe kostenfrei · Solar 4U-Group GmbH</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Solar <span>4U</span>-Group</div>
+        <div class="footer-tagline">Industrie-Photovoltaik · Hamburg · NRW · Hessen</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Leistungen</div>
+        <a href="#">Industriedach PV</a>
+        <a href="#">SmartGrid conga-connect</a>
+        <a href="#">Solar-Carports</a>
+        <a href="#">Batteriespeicher</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Unternehmen</div>
+        <a href="#">Über uns</a>
+        <a href="#">Referenzen</a>
+        <a href="#">Karriere</a>
+        <a href="#">4u-group.eu</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Rechtliches</div>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Solar 4U-Group GmbH</span>
+      <span>Entwurf 2 — Minimal White</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('details').forEach(d => {
+    d.addEventListener('toggle', () => {
+      const ico = d.querySelector('.faq-icon');
+      if (ico) ico.textContent = d.open ? '−' : '+';
+    });
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    document.getElementById('btnText').textContent = '✓ Anfrage erhalten — wir melden uns!';
+    btn.style.background = '#22c55e';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
